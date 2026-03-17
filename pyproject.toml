@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personakit"
+version = "0.1.0"
+description = "Behavior-conditioning layer for AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "PersonaKit contributors" }]
+dependencies = ["pydantic>=2,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/example/personakit"
+Repository = "https://github.com/example/personakit"
+
+[tool.setuptools.packages.find]
+include = ["personakit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
