@@ -16,8 +16,9 @@ dependencies = ["pydantic>=2,<3"]
 test = ["pytest>=7"]
 
 [project.urls]
-Homepage = "https://github.com/example/personakit"
-Repository = "https://github.com/example/personakit"
+Homepage = "https://github.com/ronut01/PersonaKit"
+Repository = "https://github.com/ronut01/PersonaKit"
+Issues = "https://github.com/ronut01/PersonaKit/issues"
 
 [tool.setuptools.packages.find]
 include = ["personakit*"]

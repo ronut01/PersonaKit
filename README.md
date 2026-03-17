@@ -1,5 +1,9 @@
 # PersonaKit
 
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-black.svg)](pyproject.toml)
+
 **Make AI agents behave more like you.**
 
 PersonaKit is an open-source **behavior-conditioning layer for AI agents**.
@@ -168,6 +172,26 @@ PersonaKit supports bounded, inspectable feedback such as:
 - `good_style_wrong_decision`
 
 These updates modify relevant profile traits or memory weights in explicit, testable ways.
+
+---
+
+## Installation
+
+PersonaKit is currently set up as a source-first open-source project.
+
+```bash
+git clone https://github.com/ronut01/PersonaKit.git
+cd PersonaKit/personakit
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[test]"
+```
+
+If you only want the runtime package without test dependencies:
+
+```bash
+pip install -e .
+```
 
 ---
 
@@ -379,6 +403,12 @@ PersonaKit stays narrow on purpose:
 - richer policy explanation tooling
 - more nuanced behavior update strategies
 - optional integration surfaces
+
+---
+
+## License
+
+PersonaKit is released under the MIT License. See [`LICENSE`](LICENSE) for details.
 
 ---
 
