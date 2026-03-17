@@ -1,28 +1,24 @@
 # PersonaKit
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-black.svg)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-black.svg)](./pyproject.toml)
+[![CI](https://github.com/ronut01/PersonaKit/actions/workflows/ci.yml/badge.svg)](https://github.com/ronut01/PersonaKit/actions/workflows/ci.yml)
 
 **Make AI agents behave more like you.**
 
 PersonaKit is an open-source **behavior-conditioning layer for AI agents**.
 
-It helps agents write, respond, decide, and execute tasks in ways that better reflect a user's style, habits, preferences, and working patterns.
-
-PersonaKit is built for **existing agent stacks**. It does not replace your agent framework. It gives your agent a runtime **BehaviorPolicy** compiled from profile, recent state, memory patterns, task type, and feedback.
+It helps agents write, respond, decide, and behave more like the user. PersonaKit is built for **existing agent stacks**. It does not replace your agent framework. It gives your agent a runtime **BehaviorPolicy** compiled from profile, recent state, memory patterns, task type, and feedback.
 
 **Not just memory for agents. Behavior policy for personalization.**
 
-For the canonical project direction, scope boundaries, and design principles, see [PersonaKit.md](PersonaKit.md).
-
----
+For the canonical project direction, scope boundaries, and design principles, see [PersonaKit.md](./PersonaKit.md).
 
 ## Why PersonaKit exists
 
-Most personalization systems stop at factual personalization.
+Most personalization systems stop at factual personalization. They help an AI system remember facts **about** the user:
 
-They help an AI system remember facts **about** the user:
 - preferences
 - prior interactions
 - saved memories
@@ -33,6 +29,7 @@ That matters, but it does not solve the harder problem:
 > **How should the agent behave for this user?**
 
 PersonaKit focuses on **behavior-level personalization**:
+
 - how direct the agent should be
 - how much structure it should use
 - how decisive it should sound
@@ -40,13 +37,12 @@ PersonaKit focuses on **behavior-level personalization**:
 - what it should avoid because it does not feel like the user
 - how behavior should adapt after feedback
 
----
-
 ## Why download PersonaKit?
 
 If you already have an agent stack, PersonaKit gives you a **drop-in behavior layer**.
 
 Use it to add:
+
 - more user-like writing and replies
 - more user-like recommendation framing
 - task-aware behavior changes for email, short replies, recommendations, and similar workflows
@@ -55,11 +51,10 @@ Use it to add:
 
 PersonaKit is designed to sit **inside** your existing agent workflow, not replace it.
 
----
-
 ## What PersonaKit is
 
 PersonaKit is:
+
 - open source
 - agent-first
 - runtime-oriented
@@ -80,11 +75,10 @@ PersonaKit compiles:
 
 into a runtime **BehaviorPolicy** that an agent can directly use.
 
----
-
 ## What PersonaKit is not
 
 PersonaKit is **not**:
+
 - a generic memory database
 - a vector store product
 - a chatbot UI
@@ -93,11 +87,7 @@ PersonaKit is **not**:
 - a general agent framework
 - a black-box adaptive system
 
-PersonaKit does not try to own your full stack.
-
-It provides a **behavior layer** that fits between user signals and agent execution.
-
----
+PersonaKit does not try to own your full stack. It provides a **behavior layer** that fits between user signals and agent execution.
 
 ## Where PersonaKit fits
 
@@ -114,18 +104,18 @@ Profile + State + Memory + Task Type + Feedback
 ```
 
 Use PersonaKit with:
+
 - coding agents
 - assistant agents
 - tool-using runtimes
 - custom Python agent loops
-
----
 
 ## Core concepts
 
 ### 1. Identity Profile
 
 Relatively stable user traits such as:
+
 - tone
 - formality
 - directness
@@ -137,6 +127,7 @@ Relatively stable user traits such as:
 ### 2. Recent State
 
 Temporary state such as:
+
 - busy vs relaxed
 - low energy vs focused
 - needs concise output
@@ -146,6 +137,7 @@ Temporary state such as:
 ### 3. Memory Patterns
 
 Behavior-relevant learned signals such as:
+
 - preferred openings
 - repeated structure habits
 - repeated decision tendencies
@@ -156,6 +148,7 @@ Behavior-relevant learned signals such as:
 The central runtime artifact.
 
 A `BehaviorPolicy` is:
+
 - readable
 - inspectable
 - self-explaining
@@ -165,6 +158,7 @@ A `BehaviorPolicy` is:
 ### 5. Feedback Loop
 
 PersonaKit supports bounded, inspectable feedback such as:
+
 - `more_like_me`
 - `less_like_me`
 - `too_wordy`
@@ -175,11 +169,9 @@ PersonaKit supports bounded, inspectable feedback such as:
 
 These updates modify relevant profile traits or memory weights in explicit, testable ways.
 
----
-
 ## Installation
 
-PersonaKit is currently set up as a source-first open-source project.
+PersonaKit currently supports source installation from the repository root.
 
 ```bash
 git clone https://github.com/ronut01/PersonaKit.git
@@ -189,13 +181,11 @@ source .venv/bin/activate
 pip install -e ".[test]"
 ```
 
-If you only want the runtime package without test dependencies:
+For a runtime-only install without test dependencies:
 
 ```bash
 pip install -e .
 ```
-
----
 
 ## Quickstart
 
@@ -255,19 +245,17 @@ print(render_behavior_block(policy))
 print(pk.explain_behavior_policy("demo_user", "recommendation"))
 ```
 
----
-
 ## How PersonaKit fits into an agent stack
 
 PersonaKit is designed to work **with** existing agents.
 
 A typical flow looks like this:
 
-1. Load user profile, recent state, and memory patterns
-2. Compile a task-aware `BehaviorPolicy`
-3. Render or inject that policy into your agent runtime
-4. Run the agent as usual
-5. Record feedback and update future behavior
+1. Load user profile, recent state, and memory patterns.
+2. Compile a task-aware `BehaviorPolicy`.
+3. Render or inject that policy into your agent runtime.
+4. Run the agent as usual.
+5. Record feedback and update future behavior.
 
 ```python
 from personakit import PersonaKit
@@ -278,21 +266,22 @@ pk = PersonaKit(data_dir="data")
 policy = pk.build_behavior_policy(
     user_id="demo_user",
     task_type="recommendation",
-    recent_input="Need one practical recommendation."
+    recent_input="Need one practical recommendation.",
 )
 
 behavior_block = render_behavior_block(policy)
 
 messages = [
     {"role": "system", "content": behavior_block},
-    {"role": "user", "content": "Recommend one project management tool for a small team."},
+    {
+        "role": "user",
+        "content": "Recommend one project management tool for a small team.",
+    },
 ]
 
 # Pass these messages into your existing agent or model runtime.
 # PersonaKit conditions the behavior of your agent stack.
 ```
-
----
 
 ## Example BehaviorPolicy JSON
 
@@ -324,8 +313,6 @@ messages = [
 }
 ```
 
----
-
 ## Example feedback-driven update
 
 ```python
@@ -343,7 +330,7 @@ record = pk.record_feedback(
 print(record.application_summary.explanation)
 ```
 
-Example output:
+## Example output
 
 ```text
 Applied feedback label=not_direct_enough.
@@ -353,23 +340,16 @@ Expected next-policy effects:
 - Future policies should increase directness.
 ```
 
----
+## Running the demos
 
-## Demos
+Run the examples from the repository root after installing the package in editable mode:
 
-- `examples/email_demo.py`  
-  Writing and structure behavior for `email_draft`
-
-- `examples/recommendation_demo.py`  
-  Task-aware recommendation behavior and memory selection
-
-- `examples/policy_inspect.py`  
-  Compiled policy, rendered behavior block, and explanation
-
-- `examples/feedback_demo.py`  
-  Policy before feedback, feedback application summary, and policy after feedback
-
----
+```bash
+python -m examples.recommendation_demo
+python -m examples.feedback_demo
+python -m examples.policy_inspect
+python -m examples.email_demo
+```
 
 ## Design principles
 
@@ -381,11 +361,10 @@ PersonaKit stays narrow on purpose:
 - adaptive but explicit
 - agent-first, not app-first
 
----
-
 ## Roadmap
 
 ### v0.1
+
 - local JSON storage
 - typed schemas
 - task-aware behavior compilation
@@ -395,24 +374,26 @@ PersonaKit stays narrow on purpose:
 - comparison demos
 
 ### v0.2
+
 - richer pattern extraction from examples
 - stronger task coverage
 - better feedback interpretation
 - lightweight evaluation scripts
 
 ### v0.3
+
 - framework adapters
 - richer policy explanation tooling
 - more nuanced behavior update strategies
 - optional integration surfaces
 
----
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution guidelines and project fit.
 
 ## License
 
-PersonaKit is released under the MIT License. See [`LICENSE`](LICENSE) for details.
-
----
+PersonaKit is released under the MIT License. See [LICENSE](./LICENSE) for details.
 
 ## Current status
 

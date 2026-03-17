@@ -35,6 +35,7 @@ What happened instead?
 ## Relevant policy/task context
 
 If relevant, include:
+
 - task type
 - profile traits involved
 - recent state involved

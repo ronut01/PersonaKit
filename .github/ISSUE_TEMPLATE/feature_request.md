@@ -23,6 +23,7 @@ What should PersonaKit do?
 Explain why this belongs in PersonaKit specifically.
 
 Good answers usually relate to:
+
 - behavior-conditioning
 - BehaviorPolicy
 - inspectability
@@ -32,6 +33,7 @@ Good answers usually relate to:
 ## What it should not become
 
 Explain how this feature avoids turning PersonaKit into:
+
 - a generic memory product
 - a vector database
 - a chatbot UI
