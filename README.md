@@ -14,6 +14,8 @@ PersonaKit is built for **existing agent stacks**. It does not replace your agen
 
 **Not just memory for agents. Behavior policy for personalization.**
 
+For the canonical project direction, scope boundaries, and design principles, see [PersonaKit.md](PersonaKit.md).
+
 ---
 
 ## Why PersonaKit exists
@@ -181,7 +183,7 @@ PersonaKit is currently set up as a source-first open-source project.
 
 ```bash
 git clone https://github.com/ronut01/PersonaKit.git
-cd PersonaKit/personakit
+cd PersonaKit
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[test]"
